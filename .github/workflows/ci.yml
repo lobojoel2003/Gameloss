@@ -76,9 +76,8 @@ jobs:
             os: ubuntu-latest
           - target: windows
             os: windows-latest
-          - target: macos
-            os: macos-latest
-          - target: ios
+          # macOS and iOS share one runner: hosted macOS runners are scarce.
+          - target: apple
             os: macos-latest
     steps:
       - uses: actions/checkout@v7
@@ -112,8 +111,10 @@ jobs:
             android) flutter build apk --release --build-number="$build" ;;
             linux)   flutter build linux --release --build-number="$build" ;;
             windows) flutter build windows --release --build-number="$build" ;;
-            macos)   flutter build macos --release --build-number="$build" ;;
-            ios)     flutter build ios --release --no-codesign --build-number="$build" ;;
+            apple)
+              flutter build macos --release --build-number="$build"
+              flutter build ios --release --no-codesign --build-number="$build"
+              ;;
           esac
 
       - name: Upload Android APK

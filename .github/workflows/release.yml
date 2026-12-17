@@ -123,9 +123,8 @@ jobs:
             os: ubuntu-latest
           - target: windows
             os: windows-latest
-          - target: macos
-            os: macos-latest
-          - target: ios
+          # macOS and iOS share one runner: hosted macOS runners are scarce.
+          - target: apple
             os: macos-latest
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
@@ -204,11 +203,9 @@ jobs:
               flutter build windows "${args[@]}"
               (cd build/windows/x64/runner/Release && 7z a -tzip "../../../../../dist/${name}-windows-x64.zip" . > /dev/null)
               ;;
-            macos)
+            apple)
               flutter build macos "${args[@]}"
               ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/Gameloss.app "dist/${name}-macos.zip"
-              ;;
-            ios)
               flutter build ios "${args[@]}" --no-codesign
               mkdir -p Payload
               cp -R build/ios/iphoneos/Runner.app Payload/
