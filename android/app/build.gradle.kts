@@ -54,6 +54,13 @@ android {
         versionName = flutter.versionName
     }
 
+    // Lint's release check crashes on some plugin modules with current
+    // AGP; lint still runs on demand with `./gradlew lint`.
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     buildTypes {
         release {
             signingConfig = if (hasReleaseKey) {

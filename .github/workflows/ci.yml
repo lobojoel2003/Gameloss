@@ -87,7 +87,7 @@ jobs:
         if: matrix.target == 'android'
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Install Linux build dependencies
         if: matrix.target == 'linux'
