@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "state": "WY",
+  "stateName": "Wyoming",
+  "license": "Apache-2.0",
+  "reviewedOn": "2026-12-17",
+  "disclaimer": "Summarized from Wyoming statute and Game and Fish Commission rules for record keeping. It is not legal advice. Confirm every date with the Wyoming Game and Fish Department before you rely on it.",
+  "programs": [
+    {
+      "id": "wy-wgfd-game-damage",
+      "name": "Game damage claims",
+      "summary": "Damage to livestock, crops and property caused by big game, trophy game (grizzly bear, black bear, mountain lion, and gray wolf in the trophy game area) and game birds.",
+      "agency": "Wyoming Game and Fish Department",
+      "agencyShort": "WGFD",
+      "authority": [
+        "W.S. 23-1-901",
+        "Wyoming Game and Fish Commission Regulations, Chapter 28"
+      ],
+      "reportTo": "the nearest game warden, damage biologist or Game and Fish regional office",
+      "causes": [
+        "grizzly_bear",
+        "black_bear",
+        "mountain_lion",
+        "wolf",
+        "elk",
+        "deer",
+        "pronghorn",
+        "moose",
+        "bison",
+        "bighorn_sheep",
+        "game_bird"
+      ],
+      "lossKinds": ["livestock", "crop", "property"],
+      "deadlines": [
+        {
+          "id": "report",
+          "title": "Report the damage",
+          "action": "Report the damage to the nearest game warden, damage biologist or Game and Fish regional office.",
+          "anchor": "discovered",
+          "days": 15,
+          "satisfiedBy": ["report", "notice_form"],
+          "strict": true,
+          "consequence": "Damage reported more than 15 consecutive days after it was discovered is excluded from the claim.",
+          "citation": "Ch. 28, Sec. 5",
+          "sourceUrl": "https://www.law.cornell.edu/regulations/wyoming/040-28-Wyo-Code-R-SS-28-5"
+        },
+        {
+          "id": "claim",
+          "title": "Deliver the verified claim",
+          "action": "Deliver a verified claim, with your documentation, to the Department.",
+          "anchor": "lastDamage",
+          "days": 60,
+          "satisfiedBy": ["claim_received"],
+          "strict": true,
+          "consequence": "The verified claim must be presented within 60 days after the damage, or the last item of damage, is discovered. Mail carriers are not agents of the Department, so the claim counts when the Department receives it.",
+          "citation": "W.S. 23-1-901; Ch. 28, Sec. 5",
+          "sourceUrl": "https://www.law.cornell.edu/regulations/wyoming/040-28-Wyo-Code-R-SS-28-5"
+        },
+        {
+          "id": "appeal",
+          "title": "Appeal the decision",
+          "action": "If you disagree with the Department's decision, deliver a written appeal to the Department.",
+          "anchor": "decision",
+          "days": 30,
+          "satisfiedBy": ["appeal_received"],
+          "strict": true,
+          "optional": true,
+          "consequence": "The appeal must be received within 30 consecutive days of receiving the Department's decision. A claimant who misses this deadline has no right of appeal to the Commission.",
+          "citation": "Ch. 28",
+          "sourceUrl": "https://wgfd.wyo.gov/Regulations/Wildlife-Damages/Wildlife-Damage-Claims"
+        },
+        {
+          "id": "call-warden",
+          "title": "Call the warden while the scene is fresh",
+          "action": "Call your game warden or damage biologist so the carcass can be examined before scavengers and weather destroy the evidence. Cover the carcass with a tarp and do not move it.",
+          "anchor": "discovered",
+          "days": 1,
+          "satisfiedBy": ["report", "investigation"],
+          "strict": false,
+          "consequence": "Not a legal deadline. A kill can only be confirmed from evidence on the carcass and at the scene, and that evidence is gone within days.",
+          "citation": "Best practice",
+          "sourceUrl": "https://wgfd.wyo.gov/Regulations/Wildlife-Damages/Wildlife-Damage-Claims"
+        }
+      ],
+      "notices": [
+        "The U.S. Postal Service and other mail carriers are not agents of the Department. Delivering the verified claim is the claimant's responsibility: use hand delivery or a tracked service and keep the receipt.",
+        "Verified claims may not cover more than 365 consecutive days from when the damage was reported.",
+        "A kill counts as confirmed only when evidence at the scene or on the carcass shows the animal more likely than not caused the death or injury. Photograph the evidence before it degrades.",
+        "Gray wolf damage outside the wolf trophy game management area is handled by the Wyoming Department of Agriculture, not by Game and Fish."
+      ],
+      "requiredDocuments": [
+        "Signed and verified claim on the Department's form",
+        "Itemized list of the damage and the amount claimed",
+        "Photographs of carcasses, wounds, tracks and the scene",
+        "Head counts at turnout and at gather or shipping for missing-livestock claims",
+        "Sale barn rates or another credible written valuation for each class of livestock",
+        "Weaning or shipping weights for calves and lambs"
+      ],
+      "valuation": {
+        "livestock": "Fair market value of like livestock on the date the verified claim is filed, substantiated by a livestock sale barn rate or another credible written valuation provided by the claimant.",
+        "youngOfYear": "Calves and other young of the year are valued at their expected weaning weight.",
+        "crops": "Itemize the quantity lost (tons, bushels, AUMs or acres) and support the price with sale records or published market prices.",
+        "priceDate": "claim_filed",
+        "capPerHead": null,
+        "missingFactors": [
+          {
+            "id": "wy-trophy-game-3.5",
+            "label": "Missing calves and sheep: grizzly bear, black bear or mountain lion",
+            "causes": ["grizzly_bear", "black_bear", "mountain_lion"],
+            "classes": ["calf", "lamb", "ewe", "ram"],
+            "factor": 3.5,
+            "mode": "total",
+            "conditions": "Needs at least one confirmed kill, and the loss must be in terrain where missing animals are hard to find. Fenced pastures where carcasses are easily found do not qualify. Paid head never exceed the documented death loss including missing animals.",
+            "citation": "Ch. 28; In re Longwell (Wyo. 2022)",
+            "sourceUrl": "https://www.courtlistener.com/opinion/9998673/in-the-matter-of-the-claim-for-damages-filed-by-josh-longwell-with-the/",
+            "confidence": "secondary"
+          },
+          {
+            "id": "wy-wolf-7",
+            "label": "Missing calves and sheep: gray wolf in the trophy game area",
+            "causes": ["wolf"],
+            "classes": ["calf", "lamb", "ewe", "ram"],
+            "factor": 7,
+            "mode": "total",
+            "conditions": "Applies to confirmed gray wolf kills in the wolf trophy game management area on terrain where missing animals are hard to find. Paid head never exceed the documented death loss including missing animals.",
+            "citation": "Ch. 28",
+            "sourceUrl": "https://wgfd.wyo.gov/Regulations/Wildlife-Damages/Wildlife-Damage-Claims",
+            "confidence": "secondary"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "040-28 Wyo. Code R. Sec. 28-5: Notification of Damage and Filing of Damage Claims",
+          "url": "https://www.law.cornell.edu/regulations/wyoming/040-28-Wyo-Code-R-SS-28-5"
+        },
+        {
+          "title": "Chapter 28 as adopted (Wyoming Game and Fish Commission)",
+          "url": "https://wgfd.wyo.gov/sites/default/files/content/PDF/Regulations/CH-28-Final-Clean_Signed.pdf"
+        },
+        {
+          "title": "WGFD: Wildlife Damage Claims",
+          "url": "https://wgfd.wyo.gov/Regulations/Wildlife-Damages/Wildlife-Damage-Claims"
+        },
+        {
+          "title": "In re Claim for Damages Filed by Josh Longwell (Wyo. 2022)",
+          "url": "https://www.courtlistener.com/opinion/9998673/in-the-matter-of-the-claim-for-damages-filed-by-josh-longwell-with-the/"
+        }
+      ]
+    }
+  ]
+}

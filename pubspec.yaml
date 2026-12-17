@@ -1,0 +1,72 @@
+name: gameloss
+description: "Keeps the evidence and the clock for wildlife damage claims, from the first carcass photo to the payment."
+publish_to: 'none'
+homepage: https://github.com/lobojoel2003/Gameloss
+repository: https://github.com/lobojoel2003/Gameloss
+issue_tracker: https://github.com/lobojoel2003/Gameloss/issues
+
+# Version name and build number. The release workflow checks that the git
+# tag (vX.Y.Z) matches the version name; tool/bump_version.sh updates both.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  archive: ^4.7.1
+  crypto: ^3.0.8
+  flutter_local_notifications: ^23.2.0
+  geolocator: ^14.2.0
+  image: ^4.13.1
+  image_picker: ^1.2.4
+  intl: ^0.20.3
+  package_info_plus: ^10.2.2
+  path: ^1.9.1
+  path_provider: ^2.1.6
+  pdf: ^3.13.1
+  share_plus: ^13.3.1
+  sqflite: ^2.4.7
+  sqflite_common: ^2.5.18+1
+  sqflite_common_ffi: ^2.4.8
+  timezone: ^0.11.2
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.4
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/rules/
+    - assets/brand/
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+
+flutter_launcher_icons:
+  image_path: docs/brand/icon-square.png
+  android: true
+  adaptive_icon_background: "#2F4A33"
+  adaptive_icon_foreground: docs/brand/icon-foreground.png
+  min_sdk_android: 24
+  ios: true
+  remove_alpha_ios: true
+  macos:
+    generate: true
+    image_path: docs/brand/icon.png
+  windows:
+    generate: true
+    image_path: docs/brand/icon-square.png
+    icon_size: 256

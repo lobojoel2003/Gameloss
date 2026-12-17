@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A6B4E"/>
+      <stop offset="1" stop-color="#263D2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="330" fill="none" stroke="#F6F4EC" stroke-opacity="0.16" stroke-width="56"/>
+  <path d="M512.0 182.0 A330 330 0 1 1 187.0 454.7" fill="none" stroke="#F6F4EC" stroke-width="56" stroke-linecap="round"/>
+  <path d="M215.4 367.3 A330 330 0 0 1 421.0 194.8" fill="none" stroke="#E5894A" stroke-width="56" stroke-linecap="round"/>
+  <g fill="#F6F4EC">
+    <path d="M512 522 C577 522 642 584 642 642 C642 692 602 708 561 697 C540 691 526 683 512 683 C498 683 484 691 463 697 C422 708 382 692 382 642 C382 584 447 522 512 522 Z"/>
+    <ellipse cx="398" cy="474" rx="44" ry="58" transform="rotate(-22 398 474)"/>
+    <ellipse cx="465" cy="398" rx="46" ry="63" transform="rotate(-8 465 398)"/>
+    <ellipse cx="559" cy="398" rx="46" ry="63" transform="rotate(8 559 398)"/>
+    <ellipse cx="626" cy="474" rx="44" ry="58" transform="rotate(22 626 474)"/>
+  </g>
+</svg>

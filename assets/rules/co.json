@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "state": "CO",
+  "stateName": "Colorado",
+  "license": "Apache-2.0",
+  "reviewedOn": "2026-12-17",
+  "disclaimer": "Summarized from Colorado statute (C.R.S. Title 33, Article 3) and Parks and Wildlife Commission rules (2 CCR 406-17, Chapter W-17) for record keeping. It is not legal advice. The wolf compensation rules were amended in 2024 and 2025: confirm every date with Colorado Parks and Wildlife before you rely on it.",
+  "programs": [
+    {
+      "id": "co-cpw-wolf",
+      "name": "Wolf depredation compensation",
+      "summary": "Livestock and working dogs killed or injured by gray wolves, including ratio claims for missing calves, yearlings and sheep.",
+      "agency": "Colorado Parks and Wildlife",
+      "agencyShort": "CPW",
+      "authority": [
+        "C.R.S. 33-3-101 to 33-3-111",
+        "2 CCR 406-17, Chapter W-17, Article XVI"
+      ],
+      "reportTo": "your CPW area office or district wildlife manager",
+      "causes": ["wolf"],
+      "lossKinds": ["livestock"],
+      "deadlines": [
+        {
+          "id": "call-cpw",
+          "title": "Call CPW while the scene is fresh",
+          "action": "Call CPW right away so a wildlife officer can investigate before the evidence degrades. Cover the carcass with a tarp and do not move it.",
+          "anchor": "discovered",
+          "days": 1,
+          "satisfiedBy": ["report", "investigation"],
+          "strict": false,
+          "consequence": "Not a legal deadline. Compensation depends on CPW confirming a wolf depredation, which needs evidence on the carcass and at the scene.",
+          "citation": "Best practice",
+          "sourceUrl": "https://cpw.state.co.us/wolf-depredation"
+        },
+        {
+          "id": "notice",
+          "title": "File the Notice of Loss",
+          "action": "Give CPW notice (a phone call is allowed first), then file the Notice of Loss form with your CPW area office.",
+          "anchor": "discovered",
+          "days": 10,
+          "satisfiedBy": ["notice_form"],
+          "strict": true,
+          "consequence": "The Notice of Loss form must be filed with the CPW area office within 10 days of discovering the damage.",
+          "citation": "2 CCR 406-17, Chapter W-17",
+          "sourceUrl": "https://cpw.state.co.us/sites/default/files/dam/rtlrhylqqw/w-17-as-approved-june.12.13.2024.pdf"
+        },
+        {
+          "id": "claim",
+          "title": "File the claim",
+          "action": "File the claim (proof of loss) with CPW, with your documentation.",
+          "anchor": "discovered",
+          "days": 90,
+          "satisfiedBy": ["claim_received"],
+          "strict": true,
+          "consequence": "Claims are due within the 90-day limit in C.R.S. 33-3-107(2). Earlier rules let wolf claimants elect to file by December 31 of the loss year; check with CPW which option applies to you.",
+          "citation": "C.R.S. 33-3-107(2); Chapter W-17, Article XVI",
+          "sourceUrl": "https://cpw.state.co.us/sites/default/files/dam/6zmiwhpdau/item.10_ch17_final_main.pdf"
+        },
+        {
+          "id": "arbitration",
+          "title": "Request arbitration or waive it",
+          "action": "If CPW denies the claim or you disagree with the amount, submit the dispute to arbitration, or waive arbitration in writing to ask for Commission review.",
+          "anchor": "decision",
+          "days": 10,
+          "satisfiedBy": ["arbitration_requested", "appeal_received"],
+          "strict": true,
+          "optional": true,
+          "consequence": "Arbitration must be requested within 10 days of notice, and a written waiver must be mailed within 10 days after you receive the denial.",
+          "citation": "C.R.S. 33-3-106",
+          "sourceUrl": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2023-title-33.pdf"
+        },
+        {
+          "id": "judicial-review",
+          "title": "Seek judicial review",
+          "action": "To challenge the arbitration panel's decision, file for judicial review.",
+          "anchor": "arbitration_decision",
+          "days": 30,
+          "satisfiedBy": ["appeal_sent"],
+          "strict": true,
+          "optional": true,
+          "consequence": "Judicial review must be sought within 30 days after receiving the arbitration panel's decision.",
+          "citation": "C.R.S. 33-3-106",
+          "sourceUrl": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2023-title-33.pdf"
+        }
+      ],
+      "notices": [
+        "Compensation is the fair market value of the animal or $15,000, whichever is lower.",
+        "Ratio claims and itemized claims for missing animals are only available after a prior confirmed wolf depredation on sheep or cattle.",
+        "Itemized claims for missing animals are paid only for the number that exceeds your average non-wolf losses over the three years before the first confirmed depredation. Keep three years of turnout and shipping counts.",
+        "Colorado claims have included veterinary costs for injured animals and reduced weights. Keep invoices, necropsy reports and scale tickets so CPW can evaluate them."
+      ],
+      "requiredDocuments": [
+        "Notice of Loss form",
+        "Claim (proof of loss) form, signed",
+        "Proof of ownership: brand inspection or bill of sale",
+        "Photographs of carcasses, wounds, tracks and the scene",
+        "Veterinary invoices and necropsy reports",
+        "Turnout and shipping counts for the current and three prior seasons",
+        "Scale tickets and sale records for weights and values"
+      ],
+      "valuation": {
+        "livestock": "Fair market value of the animal, up to $15,000 per animal.",
+        "youngOfYear": "Calves and lambs are valued at their expected value at sale; support it with weights and sale barn reports.",
+        "crops": "Not covered by this program.",
+        "priceDate": "loss",
+        "capPerHead": 15000,
+        "missingFactors": [
+          {
+            "id": "co-wolf-ratio-calves-sheep",
+            "label": "Ratio claim: missing calves or sheep per confirmed depredation",
+            "causes": ["wolf"],
+            "classes": ["calf", "lamb", "ewe", "ram"],
+            "factor": 7,
+            "mode": "additional",
+            "conditions": "Up to 7 missing calves or sheep for each confirmed wolf depredation, on top of the base claim for the confirmed animal. Needs a prior confirmed depredation and is limited to the animals actually missing.",
+            "citation": "Chapter W-17, Article XVI (as adopted 2023)",
+            "sourceUrl": "https://cpw.state.co.us/sites/default/files/dam/mrdzebgbsz/ch-w-17-as-approved.pdf",
+            "confidence": "secondary"
+          },
+          {
+            "id": "co-wolf-ratio-yearlings",
+            "label": "Ratio claim: missing yearlings per confirmed depredation",
+            "causes": ["wolf"],
+            "classes": ["yearling"],
+            "factor": 1.25,
+            "mode": "additional",
+            "conditions": "Up to 1.25 missing yearlings for each confirmed wolf depredation, on top of the base claim. Needs a prior confirmed depredation and is limited to the animals actually missing.",
+            "citation": "Chapter W-17, Article XVI (as adopted 2023)",
+            "sourceUrl": "https://cpw.state.co.us/sites/default/files/dam/mrdzebgbsz/ch-w-17-as-approved.pdf",
+            "confidence": "secondary"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "CPW: Wolf depredation compensation",
+          "url": "https://cpw.state.co.us/wolf-depredation"
+        },
+        {
+          "title": "Chapter W-17 as approved June 12-13, 2024",
+          "url": "https://cpw.state.co.us/sites/default/files/dam/rtlrhylqqw/w-17-as-approved-june.12.13.2024.pdf"
+        },
+        {
+          "title": "CPW Commission item on Chapter W-17 claim timing (2025)",
+          "url": "https://cpw.state.co.us/sites/default/files/dam/6zmiwhpdau/item.10_ch17_final_main.pdf"
+        },
+        {
+          "title": "Colorado Revised Statutes, Title 33",
+          "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2023-title-33.pdf"
+        }
+      ]
+    },
+    {
+      "id": "co-cpw-game-damage",
+      "name": "Game damage claims",
+      "summary": "Damage to crops, forage, fences and livestock caused by elk, deer, pronghorn, moose, black bear and mountain lion.",
+      "agency": "Colorado Parks and Wildlife",
+      "agencyShort": "CPW",
+      "authority": [
+        "C.R.S. 33-3-101 to 33-3-111",
+        "2 CCR 406-17, Chapter W-17"
+      ],
+      "reportTo": "your CPW area office",
+      "causes": [
+        "elk",
+        "deer",
+        "pronghorn",
+        "moose",
+        "black_bear",
+        "mountain_lion",
+        "bighorn_sheep"
+      ],
+      "lossKinds": ["livestock", "crop", "property"],
+      "deadlines": [
+        {
+          "id": "notice",
+          "title": "File the Notice of Loss",
+          "action": "Give CPW notice (a phone call is allowed first), then file the Notice of Loss form with your CPW area office.",
+          "anchor": "discovered",
+          "days": 10,
+          "satisfiedBy": ["notice_form"],
+          "strict": true,
+          "consequence": "The Notice of Loss form must be filed with the CPW area office within 10 days of discovering the damage.",
+          "citation": "2 CCR 406-17, Chapter W-17",
+          "sourceUrl": "https://cpw.state.co.us/sites/default/files/dam/rtlrhylqqw/w-17-as-approved-june.12.13.2024.pdf"
+        },
+        {
+          "id": "claim",
+          "title": "File the claim",
+          "action": "File the itemized claim with CPW, with your documentation.",
+          "anchor": "lastDamage",
+          "days": 90,
+          "satisfiedBy": ["claim_received"],
+          "strict": true,
+          "consequence": "Claims are due within the 90-day limit in C.R.S. 33-3-107(2).",
+          "citation": "C.R.S. 33-3-107(2)",
+          "sourceUrl": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2023-title-33.pdf"
+        },
+        {
+          "id": "arbitration",
+          "title": "Request arbitration or waive it",
+          "action": "If CPW denies the claim or you disagree with the amount, submit the dispute to arbitration, or waive arbitration in writing to ask for Commission review.",
+          "anchor": "decision",
+          "days": 10,
+          "satisfiedBy": ["arbitration_requested", "appeal_received"],
+          "strict": true,
+          "optional": true,
+          "consequence": "Arbitration must be requested within 10 days of notice, and a written waiver must be mailed within 10 days after you receive the denial.",
+          "citation": "C.R.S. 33-3-106",
+          "sourceUrl": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2023-title-33.pdf"
+        },
+        {
+          "id": "judicial-review",
+          "title": "Seek judicial review",
+          "action": "To challenge the arbitration panel's decision, file for judicial review.",
+          "anchor": "arbitration_decision",
+          "days": 30,
+          "satisfiedBy": ["appeal_sent"],
+          "strict": true,
+          "optional": true,
+          "consequence": "Judicial review must be sought within 30 days after receiving the arbitration panel's decision.",
+          "citation": "C.R.S. 33-3-106",
+          "sourceUrl": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2023-title-33.pdf"
+        }
+      ],
+      "notices": [
+        "Claims for damage to crops and forage are compared with historic levels: keep yield and harvest records for prior years.",
+        "Disputes over historic levels or any element of a settlement go to a three-member arbitration panel unless you waive arbitration."
+      ],
+      "requiredDocuments": [
+        "Notice of Loss form",
+        "Itemized claim form, signed",
+        "Photographs of the damage, tracks, droppings and animals in the field",
+        "Yield, harvest or sale records for the current and prior years",
+        "Receipts for fence and property repairs"
+      ],
+      "valuation": {
+        "livestock": "Fair market value of the animal at the time of loss.",
+        "youngOfYear": "Calves and lambs are valued at their expected value at sale.",
+        "crops": "Quantity lost compared with historic yield, times the market price; support both with records.",
+        "priceDate": "loss",
+        "capPerHead": null,
+        "missingFactors": []
+      },
+      "sources": [
+        {
+          "title": "Chapter W-17 as approved June 12-13, 2024",
+          "url": "https://cpw.state.co.us/sites/default/files/dam/rtlrhylqqw/w-17-as-approved-june.12.13.2024.pdf"
+        },
+        {
+          "title": "Colorado Revised Statutes, Title 33",
+          "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2023-title-33.pdf"
+        }
+      ]
+    }
+  ]
+}

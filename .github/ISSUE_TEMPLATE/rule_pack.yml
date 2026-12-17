@@ -1,0 +1,29 @@
+name: Rule pack correction or new state
+description: A deadline, multiplier or price rule is wrong, out of date, or missing.
+labels: [rules]
+body:
+  - type: input
+    id: state
+    attributes:
+      label: State and program
+      placeholder: Wyoming, WGFD game damage claims
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: What the rule says
+      description: Quote the rule text and give its citation.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the rule text
+      placeholder: https://…
+    validations:
+      required: true
+  - type: textarea
+    id: app
+    attributes:
+      label: What Gameloss shows now
