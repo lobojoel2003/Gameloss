@@ -45,8 +45,14 @@ number, so test builds are never confused with releases.
    iOS archive, and publishes the release with `SHA256SUMS.txt` and the
    changelog section as notes.
 
-To rebuild an existing tag (for example after adding signing secrets), run
-the Release workflow manually from the Actions tab with the tag name.
+### Releasing from the GitHub website
+
+You can also release without pushing a tag: open **Actions → Release → Run
+workflow**, pick the branch (usually `main`) and type the tag, e.g.
+`v1.0.0`. If the tag does not exist yet, the workflow checks it against
+`pubspec.yaml`, creates it on that branch in your name, then builds and
+publishes. Running it for an existing tag rebuilds that release (for
+example after adding signing secrets) and replaces its files.
 
 A version with a suffix, such as `1.5.0-beta.1`, is published as a
 pre-release.

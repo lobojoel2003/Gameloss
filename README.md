@@ -238,8 +238,9 @@ unit tests without a device.
   request: formatting, `flutter analyze --fatal-infos`, the test suite with
   coverage, then release builds for Android, Linux, Windows, macOS and iOS.
 - **Release** ([`release.yml`](.github/workflows/release.yml)) runs when a
-  `v*` tag is pushed: it checks the tag matches `pubspec.yaml`, runs the
-  tests, builds every platform, and publishes a GitHub release with
+  `v*` tag is pushed, or from **Actions → Release → Run workflow** (which
+  creates the tag for you): it checks the tag matches `pubspec.yaml`, runs
+  the tests, builds every platform, and publishes a GitHub release with
   `SHA256SUMS.txt` and the changelog notes.
 - **Dependabot** keeps actions and packages up to date.
 

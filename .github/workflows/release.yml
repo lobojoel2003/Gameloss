@@ -1,14 +1,20 @@
 name: Release
 
-# Push a tag such as v1.2.0 (tool/bump_version.sh does this) to build every
-# platform and publish a GitHub release with checksums.
+# Two ways to release:
+#  - push a tag such as v1.2.0 (tool/bump_version.sh creates it), or
+#  - run this workflow from the Actions tab with the tag name. If the tag does
+#    not exist yet, it is created on the selected branch, attributed to the
+#    person who ran the workflow.
+# Either way every platform is built and a GitHub release is published with
+# checksums. A release drafted in the GitHub UI also works: its new tag
+# triggers this workflow, which attaches the builds to it.
 on:
   push:
     tags: ['v*.*.*']
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing tag to (re)build and release, e.g. v1.0.0'
+        description: 'Tag to release, e.g. v1.0.0 (created on the selected branch if missing)'
         required: true
 
 permissions:
@@ -25,6 +31,8 @@ jobs:
   prepare:
     name: Check version
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     outputs:
       tag: ${{ steps.v.outputs.tag }}
       version: ${{ steps.v.outputs.version }}
@@ -33,18 +41,40 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.inputs.tag || github.ref }}
+          fetch-depth: 0
 
-      - name: Read version from pubspec.yaml and the tag
+      - name: Resolve the tag and read the version
         id: v
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+          ACTOR: ${{ github.actor }}
+          ACTOR_ID: ${{ github.actor_id }}
         run: |
-          tag="${{ github.event.inputs.tag || github.ref_name }}"
+          tag="${INPUT_TAG:-$GITHUB_REF_NAME}"
+          case "$tag" in v[0-9]*.[0-9]*.[0-9]*) ;; *)
+            echo "::error::'${tag}' is not a version tag like v1.2.3"; exit 1 ;;
+          esac
+          create=false
+          if git rev-parse -q --verify "refs/tags/${tag}" > /dev/null; then
+            git checkout -q "refs/tags/${tag}"
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            create=true
+          else
+            echo "::error::Tag ${tag} not found"; exit 1
+          fi
           raw=$(grep -E '^version:' pubspec.yaml | sed -E 's/version: *//')
           version="${raw%%+*}"
           build="${raw##*+}"
           if [ "v${version}" != "${tag}" ]; then
             echo "::error::Tag ${tag} does not match pubspec.yaml version ${version}"
             exit 1
+          fi
+          if [ "$create" = "true" ]; then
+            git config user.name "$ACTOR"
+            git config user.email "${ACTOR_ID}+${ACTOR}@users.noreply.github.com"
+            git tag -a "$tag" -m "Gameloss ${version} (build ${build})"
+            git push origin "refs/tags/${tag}"
+            echo "Created tag ${tag} on $(git rev-parse --short HEAD)"
           fi
           case "$version" in *-*) pre=true ;; *) pre=false ;; esac
           echo "tag=${tag}" >> "$GITHUB_OUTPUT"
